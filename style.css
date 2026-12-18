@@ -248,10 +248,134 @@ h3 {
   font-size: 0.85rem;
 }
 
+/* Hero-sektion */
+.hero {
+  background:
+    linear-gradient(
+      to right,
+      rgba(19, 26, 29, 0.94) 45%,
+      rgba(19, 26, 29, 0.72)
+    ),
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(217, 155, 82, 0.16),
+      transparent 55%
+    ),
+    #192327;
+  background-size: cover;
+  background-position: center;
+  padding: 6rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-content {
+  max-width: 680px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background-color: rgba(127, 179, 200, 0.15);
+  color: var(--accent-ice);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.hero p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Puffar */
+.puff-card--highlight {
+  border-color: rgba(217, 155, 82, 0.45);
+}
+
+.puff-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ice);
+  margin-bottom: 0.5rem;
+}
+
+.puff-card--highlight .puff-tag,
+.puff-card--highlight .puff-link {
+  color: var(--accent-warm);
+}
+
+.puff-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.puff-link {
+  font-weight: 600;
+  font-size: 0.925rem;
+}
+
+/* 50/50 Filosofi-sektion */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.split-media {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+/* Nyhetskort */
+.news-thumb {
+  margin: -1.75rem -1.75rem 1.25rem -1.75rem;
+  height: 180px;
+  background-color: #253237;
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.news-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.news-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
 /* Responsivitet (Mobil & Surfplatta) */
 @media (max-width: 860px) {
   .menu-toggle {
     display: block;
+  }
+
+  .split-grid {
+    grid-template-columns: 1fr;
   }
 
   .main-nav {

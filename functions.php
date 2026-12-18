@@ -49,3 +49,42 @@ function polarmind_enqueue_assets()
     );
 }
 add_action('wp_enqueue_scripts', 'polarmind_enqueue_assets');
+
+// 3 dynamiska puffar
+function polarmind_customize_register($wp_customize)
+{
+    $wp_customize->add_section('polarmind_puffar_section', array(
+        'title'       => __('Startsidans puffar', 'polarmind'),
+        'description' => __('Redigera de tre aktuella puffarna på startsidan.', 'polarmind'),
+        'priority'    => 30,
+    ));
+
+    $defaults = array(
+        1 => array('tag' => 'ERBJUDANDE', 'title' => 'Vinterritual & Bastubad', 'text' => '20 % rabatt på kvällsentré inkl. varm örtdryck och tillgång till isvak.', 'link_text' => 'Läs mer & boka →', 'link_url' => '/bokning'),
+        2 => array('tag' => 'NY KURSSTART', 'title' => 'Yin Yoga & Andning', 'text' => '6 veckors kvällskurs i små grupper. Inga förkunskaper krävs.', 'link_text' => 'Se kursstart →', 'link_url' => '/tjanster'),
+        3 => array('tag' => 'GÅVA', 'title' => 'Digitalt Presentkort', 'text' => 'Ge bort en stund av stillhet. Gäller för samtliga behandlingar och dagspa.', 'link_text' => 'Beställ presentkort →', 'link_url' => '/kontakt'),
+    );
+
+    for ($i = 1; $i <= 3; $i++) {
+        // Etikett
+        $wp_customize->add_setting("puff_{$i}_tag", array('default' => $defaults[$i]['tag'], 'sanitize_callback' => 'sanitize_text_field'));
+        $wp_customize->add_control("puff_{$i}_tag", array('label' => "Puff $i – Etikett", 'section' => 'polarmind_puffar_section', 'type' => 'text'));
+
+        // Rubrik
+        $wp_customize->add_setting("puff_{$i}_title", array('default' => $defaults[$i]['title'], 'sanitize_callback' => 'sanitize_text_field'));
+        $wp_customize->add_control("puff_{$i}_title", array('label' => "Puff $i – Rubrik", 'section' => 'polarmind_puffar_section', 'type' => 'text'));
+
+        // Beskrivning
+        $wp_customize->add_setting("puff_{$i}_text", array('default' => $defaults[$i]['text'], 'sanitize_callback' => 'sanitize_textarea_field'));
+        $wp_customize->add_control("puff_{$i}_text", array('label' => "Puff $i – Beskrivning", 'section' => 'polarmind_puffar_section', 'type' => 'textarea'));
+
+        // Länktext
+        $wp_customize->add_setting("puff_{$i}_link_text", array('default' => $defaults[$i]['link_text'], 'sanitize_callback' => 'sanitize_text_field'));
+        $wp_customize->add_control("puff_{$i}_link_text", array('label' => "Puff $i – Länktext", 'section' => 'polarmind_puffar_section', 'type' => 'text'));
+
+        // Länkadress
+        $wp_customize->add_setting("puff_{$i}_link_url", array('default' => $defaults[$i]['link_url'], 'sanitize_callback' => 'esc_url_raw'));
+        $wp_customize->add_control("puff_{$i}_link_url", array('label' => "Puff $i – Länk-URL", 'section' => 'polarmind_puffar_section', 'type' => 'text'));
+    }
+}
+add_action('customize_register', 'polarmind_customize_register');
