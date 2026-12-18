@@ -66,7 +66,7 @@ function polarmind_customize_register($wp_customize)
     );
 
     for ($i = 1; $i <= 3; $i++) {
-        // Etikett
+        // Etikett, sanering med sanitize_text_field för säkerhet
         $wp_customize->add_setting("puff_{$i}_tag", array('default' => $defaults[$i]['tag'], 'sanitize_callback' => 'sanitize_text_field'));
         $wp_customize->add_control("puff_{$i}_tag", array('label' => "Puff $i – Etikett", 'section' => 'polarmind_puffar_section', 'type' => 'text'));
 
