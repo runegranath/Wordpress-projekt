@@ -4,18 +4,17 @@
     <div class="container">
         <div class="footer-grid">
             <div>
-                <h3><?php bloginfo('name'); ?></h3>
+                <h2 class="footer-heading"><?php bloginfo('name'); ?></h2>
                 <p>Norra Kajen 14, 852 31 Sundsvall<br>
                     hej@polarmind.se · 060-12 34 56</p>
             </div>
             <div>
-                <h3>Öppettider</h3>
+                <h2 class="footer-heading">Öppettider</h2>
                 <p>Mån–Fre: 09:00 – 21:00<br>
                     Lör–Sön: 10:00 – 20:00</p>
             </div>
             <div>
-                <h3>Navigation</h3>
-
+                <h2 class="footer-heading">Navigation</h2>
                 <!-- wp_nav_menu för sidfotsmenyn, ingen div container runt eller fallback om den inte finns -->
                 <?php
                 wp_nav_menu(array(

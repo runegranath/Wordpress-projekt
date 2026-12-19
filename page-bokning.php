@@ -63,7 +63,7 @@ $treatments = get_posts(array(
                 </div>
             <?php endif; ?>
 
-            <form method="post" action="" class="card booking-form">
+            <form method="post" class="card booking-form">
                 <?php wp_nonce_field('polarmind_booking_action', 'polarmind_booking_nonce'); ?>
 
                 <div class="form-group">
