@@ -131,6 +131,7 @@ function polarmind_add_behandling_metabox()
 }
 add_action('add_meta_boxes', 'polarmind_add_behandling_metabox');
 
+// ritar ut meta-boxen med fälten för pris och tidsåtgång och ett säkerhetsfält (nonce) för att förhindra CSRF-attacker
 function polarmind_render_behandling_metabox($post)
 {
     wp_nonce_field('polarmind_save_behandling_meta', 'polarmind_behandling_nonce');

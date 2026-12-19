@@ -28,26 +28,34 @@ if (has_post_thumbnail()) {
     </div>
 </section>
 
-<!-- 3 DYNAMISKA PUFFAR (VIA utseende -> anpassa), just en for-loop för att vi har exakt 3 puffar  -->
+<!-- 3 DYNAMISKA PUFFAR (VIA utseende -> anpassa), just en for-loop för att vi har exakt 3 puffar,
+ satt default-puffar för att undvika valideringsfel  -->
 <section class="section" aria-labelledby="puffar-heading">
     <div class="container">
         <span class="section-label">Aktuellt just nu</span>
         <h2 id="puffar-heading">Utvalda upplevelser &amp; erbjudanden</h2>
 
         <div class="grid-3">
-            <?php for ($i = 1; $i <= 3; $i++) :
-                $tag       = get_theme_mod("puff_{$i}_tag", '');
-                $title     = get_theme_mod("puff_{$i}_title", '');
-                $text      = get_theme_mod("puff_{$i}_text", '');
-                $link_text = get_theme_mod("puff_{$i}_link_text", 'Läs mer →');
-                $link_url  = get_theme_mod("puff_{$i}_link_url", '#');                               // default till index-sidan om ingen länk anges 
-                $card_class = ($i === 1) ? 'card puff-card puff-card--highlight' : 'card puff-card'; // Första puffen får en highlight-klass via ? : / if-sats
+            <?php
+            $default_puffs = array(
+                1 => array('tag' => 'ERBJUDANDE', 'title' => 'Vinterritual & Bastubad', 'text' => '20 % rabatt på kvällsentré inkl. varm örtdryck och tillgång till isvak.', 'link_text' => 'Läs mer & boka →', 'link_url' => '/bokning'),
+                2 => array('tag' => 'NY KURSSTART', 'title' => 'Yin Yoga & Andning', 'text' => '6 veckors kvällskurs i små grupper. Inga förkunskaper krävs.', 'link_text' => 'Se kursstart →', 'link_url' => '/tjanster'),
+                3 => array('tag' => 'GÅVA', 'title' => 'Digitalt Presentkort', 'text' => 'Ge bort en stund av stillhet. Gäller för samtliga behandlingar och dagspa.', 'link_text' => 'Beställ presentkort →', 'link_url' => '/kontakt'),
+            );
+
+            for ($i = 1; $i <= 3; $i++) :
+                $tag       = get_theme_mod("puff_{$i}_tag", $default_puffs[$i]['tag']);
+                $title     = get_theme_mod("puff_{$i}_title", $default_puffs[$i]['title']);
+                $text      = get_theme_mod("puff_{$i}_text", $default_puffs[$i]['text']);
+                $link_text = get_theme_mod("puff_{$i}_link_text", $default_puffs[$i]['link_text']);
+                $link_url  = get_theme_mod("puff_{$i}_link_url", $default_puffs[$i]['link_url']);
+                $card_class = ($i === 1) ? 'card puff-card puff-card--highlight' : 'card puff-card';
             ?>
                 <article class="<?php echo esc_attr($card_class); ?>">
                     <div>
-                        <span class="puff-tag"><?php echo esc_html($tag); ?></span>
-                        <h3><?php echo esc_html($title); ?></h3>
-                        <p><?php echo esc_html($text); ?></p>
+                        <?php if ($tag) : ?><span class="puff-tag"><?php echo esc_html($tag); ?></span><?php endif; ?>
+                        <?php if ($title) : ?><h3><?php echo esc_html($title); ?></h3><?php endif; ?>
+                        <?php if ($text) : ?><p><?php echo esc_html($text); ?></p><?php endif; ?>
                     </div>
                     <a href="<?php echo esc_url(home_url($link_url)); ?>" class="puff-link">
                         <?php echo esc_html($link_text); ?>
