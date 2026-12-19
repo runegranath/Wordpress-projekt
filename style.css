@@ -1,7 +1,7 @@
 /*
 Theme Name: Polar Mind
 Author: Rune Granath
-Description: Egenutvecklat responsivt WordPress-tema för Polar Mind – Spa & Hälsocenter.
+Description: Egenutvecklat WordPress-tema för Polar Mind – Spa & Hälsocenter.
 */
 
 :root {
@@ -432,10 +432,86 @@ h3 {
   gap: 1rem;
 }
 
+/* Behandlingar & Bokningsformulär */
+.treatment-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.treatment-price {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--accent-ice);
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background-color: var(--bg-primary);
+  border: 1px solid rgba(127, 179, 200, 0.32);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 2px solid var(--accent-warm);
+  border-color: transparent;
+}
+
+.booking-notice {
+  margin-bottom: 1.5rem;
+}
+
+.booking-notice--success {
+  border-color: var(--accent-warm);
+}
+
+.booking-notice--error {
+  border-color: #e06c75;
+  color: #f3a6ac;
+}
+
 /* Responsivitet (Mobil & Surfplatta) */
 @media (max-width: 860px) {
   .menu-toggle {
     display: block;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
   }
 
   .split-grid {

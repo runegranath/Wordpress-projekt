@@ -88,3 +88,83 @@ function polarmind_customize_register($wp_customize)
     }
 }
 add_action('customize_register', 'polarmind_customize_register');
+
+// Custom Post Type: Behandlingar & Spa-ritualer
+function polarmind_register_behandling_cpt()
+{
+    $labels = array(
+        'name'               => 'Behandlingar',
+        'singular_name'      => 'Behandling',
+        'menu_name'          => 'Behandlingar',
+        'add_new'            => 'Lägg till ny',
+        'add_new_item'       => 'Lägg till ny behandling',
+        'edit_item'          => 'Redigera behandling',
+        'new_item'           => 'Ny behandling',
+        'view_item'          => 'Visa behandling',
+        'search_items'       => 'Sök behandlingar',
+        'not_found'          => 'Inga behandlingar hittades',
+    );
+
+    register_post_type('behandling', array(
+        'labels'       => $labels,
+        'public'       => true,
+        'has_archive'  => true,
+        'rewrite'      => array('slug' => 'tjanster'),
+        'menu_icon'    => 'dashicons-heart',
+        'supports'     => array('title', 'editor', 'thumbnail', 'excerpt'),
+        'show_in_rest' => true,
+    ));
+}
+add_action('init', 'polarmind_register_behandling_cpt');
+
+// Egna fält (Meta Box) för pris och tidsåtgång på Behandlingar
+function polarmind_add_behandling_metabox()
+{
+    add_meta_box(
+        'polarmind_behandling_details',
+        'Detaljer för behandling (Pris & Tid)',
+        'polarmind_render_behandling_metabox',
+        'behandling',
+        'side',
+        'high'
+    );
+}
+add_action('add_meta_boxes', 'polarmind_add_behandling_metabox');
+
+function polarmind_render_behandling_metabox($post)
+{
+    wp_nonce_field('polarmind_save_behandling_meta', 'polarmind_behandling_nonce');
+    $pris = get_post_meta($post->ID, '_polarmind_pris', true);
+    $tid  = get_post_meta($post->ID, '_polarmind_tid', true);
+?>
+    <p>
+        <label for="polarmind_tid"><strong>Tidsåtgång (t.ex. 60 min):</strong></label><br>
+        <input type="text" id="polarmind_tid" name="polarmind_tid" value="<?php echo esc_attr($tid); ?>" style="width:100%;">
+    </p>
+    <p>
+        <label for="polarmind_pris"><strong>Pris (t.ex. 895 kr):</strong></label><br>
+        <input type="text" id="polarmind_pris" name="polarmind_pris" value="<?php echo esc_attr($pris); ?>" style="width:100%;">
+    </p>
+<?php
+}
+
+// Spara meta-data för Behandlingar, verify_nonce används för säkerhet
+function polarmind_save_behandling_meta($post_id)
+{
+    if (!isset($_POST['polarmind_behandling_nonce']) || !wp_verify_nonce($_POST['polarmind_behandling_nonce'], 'polarmind_save_behandling_meta')) {
+        return;
+    }
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
+        return;
+    }
+    if (!current_user_can('edit_post', $post_id)) {
+        return;
+    }
+    if (isset($_POST['polarmind_tid'])) {
+        update_post_meta($post_id, '_polarmind_tid', sanitize_text_field($_POST['polarmind_tid']));
+    }
+    if (isset($_POST['polarmind_pris'])) {
+        update_post_meta($post_id, '_polarmind_pris', sanitize_text_field($_POST['polarmind_pris']));
+    }
+}
+add_action('save_post_behandling', 'polarmind_save_behandling_meta');
