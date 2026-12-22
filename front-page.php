@@ -28,6 +28,25 @@ if (has_post_thumbnail()) {
     </div>
 </section>
 
+<!-- Luftig citat- & inspirationssektion -->
+<section class="oasis-motto-section" style="background-image: url('<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/timber-pattern.webp');">
+    <div class="container">
+        <div class="motto-content">
+            <span class="motto-badge">NORDISK FILOSOFI</span>
+
+            <p class="motto-text">
+                En oas av välmående och nordisk design vid vattnets kant, där vedeldad bastu möter arktisk kyla och rofylld återhämtning.
+            </p>
+
+            <div class="motto-divider">
+                <span class="dot"></span>
+                <span class="line"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- 3 DYNAMISKA PUFFAR (VIA utseende -> anpassa), just en for-loop för att vi har exakt 3 puffar,
  satt default-puffar för att undvika valideringsfel  -->
 <section class="section" aria-labelledby="puffar-heading">
