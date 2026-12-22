@@ -9,7 +9,7 @@ $hero_bg_style = '';
 // \' används för att undvika problem med enkla citationstecken i URL:en och punkter för att konkatenera strängen korrekt
 if (has_post_thumbnail()) {
     $hero_img_url = get_the_post_thumbnail_url(get_the_ID(), 'full');
-    $hero_bg_style = 'style="background-image: linear-gradient(to right, rgba(19, 26, 29, 0.92) 45%, rgba(19, 26, 29, 0.55)), url(\'' . esc_url($hero_img_url) . '\');"';
+    $hero_bg_style = 'style="background-image: linear-gradient(90deg, rgba(19, 26, 29, 0.88) 0%, rgba(19, 26, 29, 0.52) 45%, rgba(19, 26, 29, 0.12) 75%, rgba(19, 26, 29, 0.05) 100%), url(\'' . esc_url($hero_img_url) . '\');"';
 }
 ?>
 
