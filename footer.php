@@ -5,13 +5,21 @@
         <div class="footer-grid">
             <div>
                 <h2 class="footer-heading"><?php bloginfo('name'); ?></h2>
-                <p>Norra Kajen 14, 852 31 Sundsvall<br>
-                    hej@polarmind.se · 060-12 34 56</p>
+                <p>
+                    <?php echo esc_html(get_theme_mod('polarmind_address', 'Norra Kajen 14, 852 31 Sundsvall')); ?><br>
+                    <?php
+                    $footer_email = get_theme_mod('polarmind_email', 'hej@polarmind.se');
+                    $footer_phone = get_theme_mod('polarmind_phone', '060-12 34 56');
+                    ?>
+                    <a href="mailto:<?php echo esc_attr($footer_email); ?>"><?php echo esc_html($footer_email); ?></a> &middot; <?php echo esc_html($footer_phone); ?>
+                </p>
             </div>
             <div>
                 <h2 class="footer-heading">Öppettider</h2>
-                <p>Mån–Fre: 09:00 – 21:00<br>
-                    Lör–Sön: 10:00 – 20:00</p>
+                <p>
+                    <?php echo esc_html(get_theme_mod('polarmind_hours_weekdays', 'Mån–Fre: 09:00 – 21:00')); ?><br>
+                    <?php echo esc_html(get_theme_mod('polarmind_hours_weekend', 'Lör–Sön: 10:00 – 20:00')); ?>
+                </p>
             </div>
             <div>
                 <h2 class="footer-heading">Navigation</h2>

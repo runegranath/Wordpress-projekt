@@ -50,9 +50,10 @@ function polarmind_enqueue_assets()
 }
 add_action('wp_enqueue_scripts', 'polarmind_enqueue_assets');
 
-// 3 dynamiska puffar
+// 3 dynamiska puffar + kontaktuppgifter & öppettider i sidfoten
 function polarmind_customize_register($wp_customize)
 {
+    // --- Sektion 1: Startsidans puffar ---
     $wp_customize->add_section('polarmind_puffar_section', array(
         'title'       => __('Startsidans puffar', 'polarmind'),
         'description' => __('Redigera de tre aktuella puffarna på startsidan.', 'polarmind'),
@@ -85,6 +86,57 @@ function polarmind_customize_register($wp_customize)
         // Länkadress
         $wp_customize->add_setting("puff_{$i}_link_url", array('default' => $defaults[$i]['link_url'], 'sanitize_callback' => 'esc_url_raw'));
         $wp_customize->add_control("puff_{$i}_link_url", array('label' => "Puff $i – Länk-URL", 'section' => 'polarmind_puffar_section', 'type' => 'text'));
+    }
+
+    // --- Sektion 2: Kontaktuppgifter & Öppettider (Sidfot) ---
+    $wp_customize->add_section('polarmind_contact_section', array(
+        'title'       => __('Kontaktuppgifter & Öppettider', 'polarmind'),
+        'description' => __('Hantera adress, kontaktvägar och öppettider som visas i sidfoten.', 'polarmind'),
+        'priority'    => 35,
+    ));
+
+    $contact_fields = array(
+        'polarmind_address' => array(
+            'label'   => 'Besöksadress',
+            'default' => 'Norra Kajen 14, 852 31 Sundsvall',
+            'type'    => 'text',
+        ),
+        'polarmind_email' => array(
+            'label'   => 'E-postadress',
+            'default' => 'hej@polarmind.se',
+            'type'    => 'email',
+        ),
+        'polarmind_phone' => array(
+            'label'   => 'Telefonnummer',
+            'default' => '060-12 34 56',
+            'type'    => 'text',
+        ),
+        'polarmind_hours_weekdays' => array(
+            'label'   => 'Öppettider (Vardagar)',
+            'default' => 'Mån–Fre: 09:00 – 21:00',
+            'type'    => 'text',
+        ),
+        'polarmind_hours_weekend' => array(
+            'label'   => 'Öppettider (Helger)',
+            'default' => 'Lör–Sön: 10:00 – 20:00',
+            'type'    => 'text',
+        ),
+    );
+
+    // foreach då vi inte vet hur många fält som kan komma att läggas till i framtiden
+    foreach ($contact_fields as $id => $field) {
+        $sanitize = ($field['type'] === 'email') ? 'sanitize_email' : 'sanitize_text_field';
+
+        $wp_customize->add_setting($id, array(
+            'default'           => $field['default'],
+            'sanitize_callback' => $sanitize,
+        ));
+
+        $wp_customize->add_control($id, array(
+            'label'   => $field['label'],
+            'section' => 'polarmind_contact_section',
+            'type'    => $field['type'],
+        ));
     }
 }
 add_action('customize_register', 'polarmind_customize_register');
@@ -169,3 +221,90 @@ function polarmind_save_behandling_meta($post_id)
     }
 }
 add_action('save_post_behandling', 'polarmind_save_behandling_meta');
+
+// --- Custom Post Type: Nyckelpersoner (Team) ---
+function polarmind_register_team_cpt()
+{
+    register_post_type('team', array(
+        'labels' => array(
+            'name'          => 'Nyckelpersoner',
+            'singular_name' => 'Nyckelperson',
+            'add_new'       => 'Lägg till person',
+            'add_new_item'  => 'Lägg till ny nyckelperson',
+            'edit_item'     => 'Redigera nyckelperson',
+        ),
+        'public'       => true,
+        'has_archive'  => false,
+        'menu_icon'    => 'dashicons-groups',
+        'supports'     => array('title', 'editor', 'thumbnail'),
+        'show_in_rest' => true,
+    ));
+}
+add_action('init', 'polarmind_register_team_cpt');
+
+function polarmind_add_team_meta_box()
+{
+    add_meta_box(
+        'polarmind_team_details',
+        'Roll, Initialer & Kontaktuppgifter',
+        'polarmind_team_meta_box_html',
+        'team',
+        'normal',
+        'high'
+    );
+}
+add_action('add_meta_boxes', 'polarmind_add_team_meta_box');
+
+function polarmind_team_meta_box_html($post)
+{
+    wp_nonce_field('polarmind_save_team_meta', 'polarmind_team_nonce');
+    $initials = get_post_meta($post->ID, '_polarmind_team_initials', true);
+    $role     = get_post_meta($post->ID, '_polarmind_team_role', true);
+    $email    = get_post_meta($post->ID, '_polarmind_team_email', true);
+    $phone    = get_post_meta($post->ID, '_polarmind_team_phone', true);
+?>
+    <p>
+        <label for="polarmind_team_initials"><strong>Initialer (2 bokstäver, t.ex. AL – används om ingen utvald bild laddats upp):</strong></label><br>
+        <input type="text" id="polarmind_team_initials" name="polarmind_team_initials" value="<?php echo esc_attr($initials); ?>" maxlength="3" style="width: 100px;">
+    </p>
+    <p>
+        <label for="polarmind_team_role"><strong>Roll / Titel (t.ex. Spa-chef &amp; Grundare):</strong></label><br>
+        <input type="text" id="polarmind_team_role" name="polarmind_team_role" value="<?php echo esc_attr($role); ?>" class="widefat">
+    </p>
+    <p>
+        <label for="polarmind_team_email"><strong>E-postadress:</strong></label><br>
+        <input type="email" id="polarmind_team_email" name="polarmind_team_email" value="<?php echo esc_attr($email); ?>" class="widefat">
+    </p>
+    <p>
+        <label for="polarmind_team_phone"><strong>Telefonnummer:</strong></label><br>
+        <input type="text" id="polarmind_team_phone" name="polarmind_team_phone" value="<?php echo esc_attr($phone); ?>" class="widefat">
+    </p>
+<?php
+}
+
+function polarmind_save_team_meta($post_id)
+{
+    if (!isset($_POST['polarmind_team_nonce']) || !wp_verify_nonce($_POST['polarmind_team_nonce'], 'polarmind_save_team_meta')) {
+        return;
+    }
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
+        return;
+    }
+    if (!current_user_can('edit_post', $post_id)) {
+        return;
+    }
+
+    if (isset($_POST['polarmind_team_initials'])) {
+        update_post_meta($post_id, '_polarmind_team_initials', sanitize_text_field($_POST['polarmind_team_initials']));
+    }
+    if (isset($_POST['polarmind_team_role'])) {
+        update_post_meta($post_id, '_polarmind_team_role', sanitize_text_field($_POST['polarmind_team_role']));
+    }
+    if (isset($_POST['polarmind_team_email'])) {
+        update_post_meta($post_id, '_polarmind_team_email', sanitize_email($_POST['polarmind_team_email']));
+    }
+    if (isset($_POST['polarmind_team_phone'])) {
+        update_post_meta($post_id, '_polarmind_team_phone', sanitize_text_field($_POST['polarmind_team_phone']));
+    }
+}
+add_action('save_post_team', 'polarmind_save_team_meta');
