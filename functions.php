@@ -138,6 +138,23 @@ function polarmind_customize_register($wp_customize)
             'type'    => $field['type'],
         ));
     }
+
+    // --- Sektion 3: Bild i Vår filosofi-sektionen ---
+    $wp_customize->add_section('polarmind_filosofi_section', array(
+        'title'       => __('Startsidans filosofibild', 'polarmind'),
+        'description' => __('Välj bild som visas bredvid texten "Balansen mellan eld och is" på startsidan.', 'polarmind'),
+        'priority'    => 32,
+    ));
+
+    $wp_customize->add_setting('polarmind_about_image', array(
+        'default'           => '',
+        'sanitize_callback' => 'esc_url_raw',
+    ));
+
+    $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'polarmind_about_image', array(
+        'label'   => __('Bild i Vår filosofi-sektionen', 'polarmind'),
+        'section' => 'polarmind_filosofi_section',
+    )));
 }
 add_action('customize_register', 'polarmind_customize_register');
 

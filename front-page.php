@@ -17,9 +17,8 @@ if (has_post_thumbnail()) {
 <section class="hero" <?php echo $hero_bg_style; ?>>
     <div class="container">
         <div class="hero-content">
-            <span class="hero-badge">Nordiskt spa &amp; stillhet</span>
-            <h1>Där varmt sken möter nordisk kyla &amp; återhämtning</h1>
-            <p>Välkommen till Polar Mind – ett hälsocenter med vedeldad bastu, kallbad, terapeutisk massage och guidad yoga i rofylld miljö.</p>
+            <h1>Polar Mind</h1>
+            <p>Det norra hälsocentrumet</p>
             <div class="hero-actions">
                 <a href="<?php echo esc_url(home_url('/bokning')); ?>" class="btn btn-primary">Boka upplevelse</a>
                 <a href="<?php echo esc_url(get_post_type_archive_link('behandling') ?: home_url('/tjanster')); ?>" class="btn btn-secondary">Våra behandlingar</a>
@@ -89,10 +88,14 @@ if (has_post_thumbnail()) {
 <section class="section" aria-labelledby="filosofi-heading">
     <div class="container split-grid">
         <div class="split-media">
-            <?php if (has_post_thumbnail()) : ?>
+            <?php
+            $about_img = get_theme_mod('polarmind_about_image');
+            if ($about_img) : ?>
+                <img src="<?php echo esc_url($about_img); ?>" alt="Stämningsbild från Polar Mind spa">
+            <?php elseif (has_post_thumbnail()) : ?>
                 <?php the_post_thumbnail('large', array('alt' => 'Stämningsbild från Polar Mind spa')); ?>
             <?php else : ?>
-                <span>Lägg till en Utvald bild på Startsidan i wp-admin</span>
+                <span>Lägg till en bild i Customizer eller som Utvald bild på Startsidan</span>
             <?php endif; ?>
         </div>
         <div>
