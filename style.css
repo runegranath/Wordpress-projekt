@@ -275,9 +275,26 @@ h3 {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.hero h1,
+.hero h1 {
+  font-size: clamp(2.6rem, 5vw, 4.1rem);
+  margin-bottom: 1.25rem;
+}
+
+.hero h1::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  background-color: var(--accent-warm);
+  border-radius: 2px;
+  margin-top: 1.1rem;
+}
+
 .hero p {
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
+  color: var(--text-primary);
+  opacity: 0.9;
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  margin-bottom: 2rem;
 }
 
 .hero-content {
@@ -295,12 +312,6 @@ h3 {
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
   margin-bottom: 1.25rem;
-}
-
-.hero p {
-  color: var(--text-muted);
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
 }
 
 .hero-actions {
@@ -388,11 +399,15 @@ h3 {
   background-position: center center;
   background-repeat: no-repeat;
   background-color: #131a1d;
-  padding: 6.5rem 0;
+  padding: 6rem 0;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.oasis-motto-section + .section {
+  padding-top: 1.5rem;
 }
 
 .oasis-motto-section::before {
@@ -435,24 +450,13 @@ h3 {
 }
 
 .motto-text {
-  font-family: var(--font-display);
-  font-size: 1.75rem; /
-  line-height: 1.6;
-  font-weight: 300;
-  color: var(--text-light);
-  letter-spacing: -0.01em;
-  margin-bottom: 1.75rem;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
-}
-
-.motto-text {
   font-family: var(--font-heading);
   font-size: 1.75rem;
   line-height: 1.6;
   font-weight: 400;
   color: var(--text-primary);
   letter-spacing: -0.01em;
-  margin-bottom: 1.75rem;
+  margin-bottom: 0;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
 }
 
