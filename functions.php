@@ -253,7 +253,7 @@ function polarmind_register_team_cpt()
         'public'       => true,
         'has_archive'  => false,
         'menu_icon'    => 'dashicons-groups',
-        'supports'     => array('title', 'editor', 'thumbnail'),
+        'supports'     => array('title', 'editor'),
         'show_in_rest' => true,
     ));
 }
